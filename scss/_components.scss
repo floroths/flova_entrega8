@@ -1,0 +1,448 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+/* HEADER */
+header {
+    background-color: v.$color-blanco;
+}
+
+/* NAVBAR BOOTSTRAP */
+.navbar {
+    background-color: v.$color-blanco;
+    padding: 20px;
+}
+
+.navbar-brand {
+    margin: 0;
+}
+
+.navbar-brand img {
+    max-width: 100%;
+    height: auto;
+}
+
+.navbar-nav {
+    gap: 12px;
+}
+
+.navbar .nav-link {
+    color: v.$color-principal;
+    font-weight: 400;
+    text-decoration: none;
+    padding: 8px 12px;
+    transition: color 0.3s ease,
+                background-color 0.3s ease;
+
+    &:hover {
+        color: v.$color-oscuro;
+        background-color: v.$color-secundario;
+    }
+
+    &:focus-visible {
+        color: v.$color-oscuro;
+        @include m.foco(v.$color-principal, 2px, 3px);
+    }
+
+    &:active {
+        background-color: v.$color-principal;
+        color: v.$color-blanco;
+    }
+
+    &.active {
+        color: v.$color-oscuro;
+        font-weight: 400;
+    }
+}
+
+/* BOTÓN HAMBURGUESA */
+.navbar-toggler {
+    border: 1px solid v.$color-principal;
+    padding: 8px;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+        background-color: v.$color-secundario;
+    }
+
+    &:focus-visible {
+        @include m.foco(v.$color-oscuro, 2px, 3px);
+        box-shadow: none;
+    }
+
+    &:active {
+        background-color: v.$color-secundario;
+    }
+}
+/* CAROUSEL BOOTSTRAP */
+#carouselProyectos {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: v.$radio-componente;
+}
+
+#carouselProyectos .carousel-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+/* CONTROLES DEL CAROUSEL */
+#carouselProyectos .carousel-control-prev,
+#carouselProyectos .carousel-control-next {
+    transition: background-color 0.3s ease,
+                opacity 0.3s ease;
+}
+
+#carouselProyectos .carousel-control-prev:hover,
+#carouselProyectos .carousel-control-next:hover {
+    background-color: rgba(0, 107, 102, 0.35);
+}
+
+#carouselProyectos .carousel-control-prev:focus-visible,
+#carouselProyectos .carousel-control-next:focus-visible,
+#carouselProyectos .carousel-indicators button:focus-visible {
+    @include m.foco(v.$color-secundario, 3px, 2px);
+}
+
+#carouselProyectos .carousel-control-prev:active,
+#carouselProyectos .carousel-control-next:active {
+    background-color: rgba(0, 107, 102, 0.6);
+}
+
+/* FOOTER */
+footer {
+    background-color: v.$color-secundario;
+    color: v.$color-principal;
+    padding: 32px;
+    text-align: center;
+}
+
+footer p {
+    color: v.$color-principal;
+    margin: 0 auto;
+}
+
+footer a {
+    color: v.$color-oscuro;
+}
+
+/* PRESENTACIÓN DE PROYECTOS */
+.presentacion-proyectos {
+    background-color: v.$color-secundario;
+    padding: 32px;
+}
+
+.presentacion-proyectos h1 {
+    color: v.$color-principal;
+}
+
+.presentacion-proyectos p,
+.presentacion-proyectos h3,
+.presentacion-proyectos figcaption {
+    color: v.$color-oscuro;
+}
+/* TARJETAS DE PROYECTOS */
+.proyectos-grid article {
+    background-color: rgba(255, 255, 255, 0.10);
+    border-radius: v.$radio-componente;
+    padding: 20px;
+}
+
+/* BOTONES DE PROYECTOS */
+.proyectos-grid .btn-flova {
+    width: 100%;
+}
+
+/* NOSOTRAS */
+.nosotras {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: v.$color-crema;
+    gap: 20px;
+}
+
+.nosotras h1 {
+    color: v.$color-principal;
+}
+
+.nosotras p {
+    color: #a28c75;
+}
+
+
+/* FORMULARIO */
+.formulario-contacto {
+    background-color: v.$color-secundario;
+}
+
+.formulario-contacto h2 {
+    color: v.$color-principal;
+}
+
+.formulario-contacto > p {
+    color: v.$color-oscuro;
+}
+
+form {
+    @include m.columna(20px);
+}
+
+form p {
+    @include m.columna(8px);
+}
+
+label {
+    color: v.$color-oscuro;
+    font-weight: 600;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid v.$color-principal;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+    @include m.foco(v.$color-oscuro, 2px, 2px);
+}
+
+/* BOTONES */
+form button {
+    padding: 12px;
+    background-color: v.$color-principal;
+    color: v.$color-blanco;
+    border: none;
+    font-size: 1rem;
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+form button:hover {
+    background-color: v.$color-oscuro;
+}
+
+form button:focus-visible {
+    @include m.foco(v.$color-oscuro, 2px, 3px);
+}
+
+form button:active {
+    transform: scale(0.98);
+}
+
+/* BOTONES PERSONALIZADOS DE FLOVA */
+.btn-flova {
+    background-color: v.$color-secundario;
+    color: v.$color-oscuro;
+    border: 2px solid v.$color-secundario;
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease;
+
+    &:hover {
+        background-color: v.$color-oscuro;
+        color: v.$color-blanco;
+        border-color: v.$color-oscuro;
+    }
+
+    &:focus-visible {
+        @include m.foco(v.$color-principal, 3px, 3px);
+    }
+
+    &:active {
+        transform: scale(0.97);
+    }
+}
+
+/* MODALES BOOTSTRAP */
+.modal-content {
+    background-color: v.$color-crema;
+    border-radius: v.$radio-componente;
+}
+
+.modal-title {
+    color: v.$color-principal;
+}
+
+.modal-body p {
+    color: v.$color-oscuro;
+}
+
+.modal-body a {
+    color: v.$color-oscuro;
+}
+
+.modal-header {
+    border-bottom: 1px solid v.$color-secundario;
+}
+
+.modal-footer {
+    border-top: 1px solid v.$color-secundario;
+}
+
+/* PRESENTACIÓN DEL EQUIPO EN INICIO */
+.presentacion-equipo {
+    background-color: v.$color-crema;
+    border-radius: v.$radio-componente;
+}
+
+.presentacion-equipo h2 {
+    color: v.$color-principal;
+}
+
+.presentacion-equipo p {
+    color: v.$color-oscuro;
+}
+
+.presentacion-equipo a {
+    color: v.$color-oscuro;
+}
+
+.presentacion-equipo a:hover {
+    color: v.$color-principal;
+}
+
+/* PREGUNTAS FRECUENTES */
+.preguntas-frecuentes {
+    background-color: v.$color-crema;
+    border-radius: v.$radio-componente;
+}
+
+.preguntas-frecuentes h2 {
+    color: v.$color-principal;
+}
+
+.preguntas-frecuentes > p {
+    color: v.$color-oscuro;
+}
+
+/* ACCORDION BOOTSTRAP */
+#accordionFlova {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+#accordionFlova .accordion-item {
+    background-color: v.$color-blanco;
+    border: 1px solid v.$color-secundario;
+    overflow: hidden;
+}
+
+#accordionFlova .accordion-button {
+    background-color: v.$color-blanco;
+    color: v.$color-oscuro;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 20px;
+    box-shadow: none;
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
+}
+
+#accordionFlova .accordion-button:hover {
+    background-color: v.$color-secundario;
+}
+
+#accordionFlova .accordion-button:focus-visible {
+    @include m.foco(v.$color-principal, 3px, -3px);
+}
+
+#accordionFlova .accordion-button:active {
+    background-color: v.$color-principal;
+    color: v.$color-blanco;
+}
+
+#accordionFlova .accordion-button:not(.collapsed) {
+    background-color: v.$color-secundario;
+    color: v.$color-oscuro;
+}
+
+#accordionFlova .accordion-body {
+    background-color: v.$color-blanco;
+    color: v.$color-oscuro;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+#accordionFlova .accordion-button::after {
+    transition: transform 0.3s ease;
+}
+
+/* TARJETAS DE SERVICIOS */
+.servicios-grid article {
+    background-color: transparent;
+    border-radius: v.$radio-componente;
+    align-items: center;
+    text-align: center;
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+/* ICONOS DE SERVICIOS */
+.icono-servicio {
+    display: block;
+    width: 120px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 12px;
+}
+
+/* HOVER DE SERVICIOS */
+.servicios-grid article:hover {
+    background-color: transparent;
+    transform: translateY(-4px);
+}
+/* ACCESIBILIDAD: REDUCIR ANIMACIONES */
+@media (prefers-reduced-motion: reduce) {
+
+    #accordionFlova .accordion-button,
+    #accordionFlova .accordion-button::after,
+    .servicios-grid article {
+        transition: none;
+    }
+}
+
+@media (min-width: v.$tablet) {
+.icono-servicio {
+    width: 140px;
+}
+
+#carouselProyectos .carousel-item img {
+        height: 350px;
+    }
+}
+
+@media (min-width: v.$desktop) {
+#accordionFlova {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, auto);
+        grid-auto-flow: column;
+        align-items: start;
+    }
+
+.navbar-nav {
+        gap: 20px;
+    }
+
+    .navbar .nav-link {
+        padding: 16px;
+    }
+
+#carouselProyectos .carousel-item img {
+        height: 450px;
+    }
+
+    .icono-servicio {
+    width: 160px;
+}
+}
