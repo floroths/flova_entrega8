@@ -1,0 +1,53 @@
+@use '../utilities/variables' as v;
+
+/* TARJETAS DE PROYECTOS */
+.proyectos-grid article {
+    background-color: rgba(v.$color-blanco, 0.10);
+    border-radius: v.$radio-componente;
+    padding: 20px;
+}
+
+/* TARJETAS DE SERVICIOS */
+.servicios-grid article {
+    background-color: transparent;
+    border-radius: v.$radio-componente;
+    align-items: center;
+    text-align: center;
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+
+    &:hover {
+        background-color: transparent;
+        transform: translateY(-4px);
+    }
+}
+
+/* ICONOS DE SERVICIOS */
+.icono-servicio {
+    display: block;
+    width: 120px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 12px;
+}
+
+/* ACCESIBILIDAD */
+@media (prefers-reduced-motion: reduce) {
+    .servicios-grid article {
+        transition: none;
+    }
+}
+
+/* RESPONSIVE TABLET */
+@media (min-width: v.$tablet) {
+    .icono-servicio {
+        width: 140px;
+    }
+}
+
+/* RESPONSIVE DESKTOP */
+@media (min-width: v.$desktop) {
+    .icono-servicio {
+        width: 160px;
+    }
+}

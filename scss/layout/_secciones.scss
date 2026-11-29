@@ -1,0 +1,110 @@
+@use '../utilities/variables' as v;
+@use '../utilities/mixins' as m;
+
+/* SECCIONES */
+section {
+    border-radius: v.$radio-seccion;
+    background-color: v.$color-fondo-seccion;
+    margin: 16px;
+    padding: 20px;
+    @include m.columna(20px);
+}
+
+/* ARTÍCULOS */
+article {
+    @include m.columna(12px);
+    padding: 20px;
+}
+
+/* SECCIONES SIN FONDO */
+.inicio,
+.detalle-servicios,
+.proyectos-destacados,
+.contacto {
+    background-color: transparent;
+}
+
+/* RESPONSIVE TABLET */
+@media (min-width: v.$tablet) {
+    section {
+        margin: 24px;
+        padding: 24px;
+    }
+}
+
+/* RESPONSIVE DESKTOP */
+@media (min-width: v.$desktop) {
+    section {
+        margin: 32px;
+        padding: 32px;
+    }
+}
+
+/* PRESENTACIÓN DE PROYECTOS */
+.presentacion-proyectos {
+    background-color: v.$color-secundario;
+    padding: 32px;
+
+    h1 {
+        color: v.$color-principal;
+    }
+
+    p,
+    h3,
+    figcaption {
+        color: v.$color-oscuro;
+    }
+}
+
+/* NOSOTRAS */
+.nosotras {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: v.$color-crema;
+    gap: 20px;
+
+    h1 {
+        color: v.$color-principal;
+    }
+
+    p {
+        color: v.$color-texto-nosotras;
+    }
+}
+
+/* PRESENTACIÓN DEL EQUIPO */
+.presentacion-equipo {
+    background-color: v.$color-crema;
+    border-radius: v.$radio-componente;
+
+    h2 {
+        color: v.$color-principal;
+    }
+
+    p {
+        color: v.$color-oscuro;
+    }
+
+    a {
+        color: v.$color-oscuro;
+
+        &:hover {
+            color: v.$color-principal;
+        }
+    }
+}
+
+/* PREGUNTAS FRECUENTES */
+.preguntas-frecuentes {
+    background-color: v.$color-crema;
+    border-radius: v.$radio-componente;
+
+    h2 {
+        color: v.$color-principal;
+    }
+
+    > p {
+        color: v.$color-oscuro;
+    }
+}

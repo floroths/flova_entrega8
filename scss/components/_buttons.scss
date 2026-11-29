@@ -1,0 +1,53 @@
+@use '../utilities/variables' as v;
+@use '../utilities/mixins' as m;
+
+/* BOTÓN DEL FORMULARIO */
+form button {
+    padding: 12px;
+    background-color: v.$color-principal;
+    color: v.$color-blanco;
+    border: none;
+    font-size: 1rem;
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+
+    &:hover {
+        background-color: v.$color-oscuro;
+    }
+
+    &:focus-visible {
+        @include m.foco(v.$color-oscuro, 2px, 3px);
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
+}
+
+/* BOTONES PERSONALIZADOS DE FLOVA */
+.btn-flova {
+    background-color: v.$color-secundario;
+    color: v.$color-oscuro;
+    border: 2px solid v.$color-secundario;
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease;
+
+    &:hover {
+        background-color: v.$color-oscuro;
+        color: v.$color-blanco;
+        border-color: v.$color-oscuro;
+    }
+
+    &:focus-visible {
+        @include m.foco(v.$color-principal, 3px, 3px);
+    }
+
+    &:active {
+        transform: scale(0.97);
+    }
+}
+
+.proyectos-grid .btn-flova {
+    width: 100%;
+}

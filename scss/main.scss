@@ -1,5 +1,22 @@
-@use 'variables';
-@use 'mixins';
-@use 'base';
-@use 'layout';
-@use 'components';
+/* UTILITIES */
+@use 'utilities/variables';
+@use 'utilities/mixins';
+
+/* BASE */
+@use 'base/tipografia';
+@use 'base/base';
+
+/* LAYOUT */
+@use 'layout/header';
+@use 'layout/nav';
+@use 'layout/footer';
+@use 'layout/secciones';
+@use 'layout/grids';
+
+/* COMPONENTS */
+@use 'components/buttons';
+@use 'components/cards';
+@use 'components/carousel';
+@use 'components/forms';
+@use 'components/modals';
+@use 'components/accordion';

@@ -1,0 +1,18 @@
+@use '../utilities/variables' as v;
+
+/* FOOTER */
+footer {
+    background-color: v.$color-secundario;
+    color: v.$color-principal;
+    padding: 32px;
+    text-align: center;
+
+    p {
+        color: v.$color-principal;
+        margin: 0 auto;
+    }
+
+    a {
+        color: v.$color-oscuro;
+    }
+}

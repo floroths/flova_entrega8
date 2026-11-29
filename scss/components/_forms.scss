@@ -1,0 +1,41 @@
+@use '../utilities/variables' as v;
+@use '../utilities/mixins' as m;
+
+/* FORMULARIO DE CONTACTO */
+.formulario-contacto {
+    background-color: v.$color-secundario;
+
+    h2 {
+        color: v.$color-principal;
+    }
+
+    > p {
+        color: v.$color-oscuro;
+    }
+}
+
+form {
+    @include m.columna(20px);
+
+    p {
+        @include m.columna(8px);
+    }
+}
+
+label {
+    color: v.$color-oscuro;
+    font-weight: 600;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid v.$color-principal;
+    font-family: inherit;
+    font-size: 1rem;
+
+    &:focus-visible {
+        @include m.foco(v.$color-oscuro, 2px, 2px);
+    }
+}

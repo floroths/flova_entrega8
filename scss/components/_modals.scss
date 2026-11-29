@@ -1,0 +1,26 @@
+@use '../utilities/variables' as v;
+
+/* MODALES BOOTSTRAP */
+.modal-content {
+    background-color: v.$color-crema;
+    border-radius: v.$radio-componente;
+}
+
+.modal-title {
+    color: v.$color-principal;
+}
+
+.modal-body {
+    p,
+    a {
+        color: v.$color-oscuro;
+    }
+}
+
+.modal-header {
+    border-bottom: 1px solid v.$color-secundario;
+}
+
+.modal-footer {
+    border-top: 1px solid v.$color-secundario;
+}

@@ -1,0 +1,81 @@
+@use '../utilities/variables' as v;
+@use '../utilities/mixins' as m;
+
+/* NAVBAR BOOTSTRAP */
+.navbar {
+    background-color: v.$color-blanco;
+    padding: 20px;
+
+    .nav-link {
+        color: v.$color-principal;
+        font-weight: 400;
+        text-decoration: none;
+        padding: 8px 12px;
+        transition: color 0.3s ease,
+                    background-color 0.3s ease;
+
+        &:hover {
+            color: v.$color-oscuro;
+            background-color: v.$color-secundario;
+        }
+
+        &:focus-visible {
+            color: v.$color-oscuro;
+            @include m.foco(v.$color-principal, 2px, 3px);
+        }
+
+        &:active {
+            background-color: v.$color-principal;
+            color: v.$color-blanco;
+        }
+
+        &.active {
+            color: v.$color-oscuro;
+            font-weight: 400;
+        }
+    }
+}
+
+.navbar-brand {
+    margin: 0;
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+.navbar-nav {
+    gap: 12px;
+}
+
+/* BOTÓN HAMBURGUESA */
+.navbar-toggler {
+    border: 1px solid v.$color-principal;
+    padding: 8px;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+        background-color: v.$color-secundario;
+    }
+
+    &:focus-visible {
+        @include m.foco(v.$color-oscuro, 2px, 3px);
+        box-shadow: none;
+    }
+
+    &:active {
+        background-color: v.$color-secundario;
+    }
+}
+
+/* RESPONSIVE DESKTOP */
+@media (min-width: v.$desktop) {
+    .navbar-nav {
+        gap: 20px;
+    }
+
+    .navbar .nav-link {
+        padding: 16px;
+    }
+}

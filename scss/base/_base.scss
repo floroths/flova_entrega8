@@ -1,9 +1,7 @@
-@use 'variables' as v;
-@use 'mixins' as m;
+@use '../utilities/variables' as v;
+@use '../utilities/mixins' as m;
 
-/* GOOGLE FONTS */
-@import url('https://fonts.googleapis.com/css2?family=Xmind:ital,wght@0,100..900;1,100..900&display=swap');
-
+/* VARIABLES CSS GLOBALES */
 :root {
     --color-principal: #{v.$color-principal};
     --color-secundario: #{v.$color-secundario};
@@ -25,38 +23,12 @@ body {
     background-color: v.$color-principal;
     line-height: 1.6;
 }
-/* TÍTULOS */
-h1 {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: v.$color-secundario;
-}
-
-h2 {
-    font-size: 1.8rem;
-    font-weight: 600;
-    color: v.$color-secundario;
-}
-
-h3 {
-    font-size: 1.25rem;
-    color: v.$color-blanco;
-    font-weight: 600;
-}
-
-/* PÁRRAFOS */
-p {
-    font-size: 1rem;
-    font-weight: 400;
-    color: v.$color-blanco;
-    max-width: 70ch;
-}
 
 /* ENLACES */
 a {
     font-weight: 600;
     text-decoration: underline;
-    color: #d6fcf3;
+    color: v.$color-enlace;
     transition: color 0.3s ease,
                 background-color 0.3s ease;
 
@@ -72,16 +44,19 @@ a {
         color: v.$color-blanco;
     }
 }
+
 /* IMÁGENES */
 figure {
     max-width: 100%;
+
+    img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+    }
 }
 
-figure img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-}
+/* BOTONES GENERALES */
 button {
     font-family: inherit;
     cursor: pointer;

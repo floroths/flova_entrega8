@@ -1,0 +1,78 @@
+@use '../utilities/variables' as v;
+@use '../utilities/mixins' as m;
+
+/* ACCORDION BOOTSTRAP */
+#accordionFlova {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+
+    .accordion-item {
+        background-color: v.$color-blanco;
+        border: 1px solid v.$color-secundario;
+        overflow: hidden;
+    }
+
+    .accordion-button {
+        background-color: v.$color-blanco;
+        color: v.$color-oscuro;
+        font-weight: 600;
+        font-size: 1rem;
+        padding: 20px;
+        box-shadow: none;
+        transition: background-color 0.3s ease,
+                    color 0.3s ease;
+
+        &:hover {
+            background-color: v.$color-secundario;
+        }
+
+        &:focus-visible {
+            @include m.foco(v.$color-principal, 3px, -3px);
+        }
+
+        &:active {
+            background-color: v.$color-principal;
+            color: v.$color-blanco;
+        }
+
+        &:not(.collapsed) {
+            background-color: v.$color-secundario;
+            color: v.$color-oscuro;
+        }
+
+        &::after {
+            transition: transform 0.3s ease;
+        }
+    }
+
+    .accordion-body {
+        background-color: v.$color-blanco;
+        color: v.$color-oscuro;
+        padding: 20px;
+        line-height: 1.6;
+    }
+}
+
+/* ACCESIBILIDAD */
+@media (prefers-reduced-motion: reduce) {
+    #accordionFlova {
+        .accordion-button,
+        .accordion-button::after {
+            transition: none;
+        }
+    }
+}
+
+/* RESPONSIVE DESKTOP */
+@media (min-width: v.$desktop) {
+    #accordionFlova {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, auto);
+        grid-auto-flow: column;
+        align-items: start;
+    }
+}

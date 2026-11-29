@@ -1,9 +1,11 @@
+/* FLEXBOX EN COLUMNA */
 @mixin columna($gap) {
     display: flex;
     flex-direction: column;
     gap: $gap;
 }
 
+/* FOCO VISIBLE PARA ACCESIBILIDAD */
 @mixin foco($color, $grosor: 2px, $offset: 3px) {
     outline: $grosor solid $color;
     outline-offset: $offset;

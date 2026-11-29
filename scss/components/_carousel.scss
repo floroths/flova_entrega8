@@ -1,0 +1,53 @@
+@use '../utilities/variables' as v;
+@use '../utilities/mixins' as m;
+
+/* CAROUSEL BOOTSTRAP */
+#carouselProyectos {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: v.$radio-componente;
+
+    .carousel-item img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+        transition: background-color 0.3s ease,
+                    opacity 0.3s ease;
+
+        &:hover {
+            background-color: rgba(v.$color-oscuro, 0.35);
+        }
+
+        &:focus-visible {
+            @include m.foco(v.$color-secundario, 3px, 2px);
+        }
+
+        &:active {
+            background-color: rgba(v.$color-oscuro, 0.6);
+        }
+    }
+
+    .carousel-indicators button:focus-visible {
+        @include m.foco(v.$color-secundario, 3px, 2px);
+    }
+}
+
+/* RESPONSIVE TABLET */
+@media (min-width: v.$tablet) {
+    #carouselProyectos .carousel-item img {
+        height: 350px;
+    }
+}
+
+/* RESPONSIVE DESKTOP */
+@media (min-width: v.$desktop) {
+    #carouselProyectos .carousel-item img {
+        height: 450px;
+    }
+}

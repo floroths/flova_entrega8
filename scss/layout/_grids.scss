@@ -1,19 +1,4 @@
-@use 'variables' as v;
-@use 'mixins' as m;
-
-/* SECCIONES */
-section {
-    border-radius: v.$radio-seccion;
-    background-color: #f1f3f51a;
-    margin: 16px;
-    padding: 20px;
-    @include m.columna(20px);
-}
-/* ARTÍCULOS */
-article {
-    @include m.columna(12px);
-    padding: 20px;
-}
+@use '../utilities/variables' as v;
 
 /* INICIO */
 .inicio {
@@ -24,18 +9,18 @@ article {
         "descripcion"
         "imagen";
     gap: 20px;
-}
 
-.inicio h1 {
-    grid-area: titulo;
-}
+    h1 {
+        grid-area: titulo;
+    }
 
-.inicio p {
-    grid-area: descripcion;
-}
+    p {
+        grid-area: descripcion;
+    }
 
-.inicio figure {
-    grid-area: imagen;
+    figure {
+        grid-area: imagen;
+    }
 }
 
 /* SERVICIOS */
@@ -44,27 +29,17 @@ article {
     grid-template-columns: 1fr;
     gap: 20px;
 }
-/* GRILLA DE PROYECTOS */
+
+/* PROYECTOS */
 .proyectos-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 20px;
 }
-/* SECCIONES SIN FONDO */
-.inicio,
-.detalle-servicios,
-.proyectos-destacados,
-.contacto {
-    background-color: transparent;
-}
 
+/* RESPONSIVE TABLET */
 @media (min-width: v.$tablet) {
-section {
-        margin: 24px;
-        padding: 24px;
-    }
-
-.inicio {
+    .inicio {
         grid-template-columns: 1fr 1fr;
         grid-template-areas:
             "titulo titulo"
@@ -81,12 +56,8 @@ section {
     }
 }
 
+/* RESPONSIVE DESKTOP */
 @media (min-width: v.$desktop) {
-section {
-        margin: 32px;
-        padding: 32px;
-    }
-
     .inicio {
         grid-template-columns: 1fr 1fr;
         grid-template-areas:
@@ -101,5 +72,4 @@ section {
     .proyectos-grid {
         grid-template-columns: repeat(3, 1fr);
     }
-
-    }
+}
