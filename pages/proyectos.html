@@ -12,6 +12,8 @@
 
     <!-- CSS propio -->
     <link rel="stylesheet" href="../styles/styles.css">
+    <!-- Librería de animaciones AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
 
 <body>
@@ -132,7 +134,9 @@
             <div class="proyectos-grid">
 
                 <!-- PROYECTO 1: LSAPP -->
-                <article>
+                <article data-aos="fade-up"
+                        data-aos-duration="2000"
+                        data-aos-delay="500"> 
                     <h3>LSApp</h3>
 
                     <p>
@@ -150,7 +154,9 @@
                 </article>
 
                 <!-- PROYECTO 2: VETERINARIOS -->
-                <article>
+                <article data-aos="fade-up"
+                         data-aos-duration="2000"
+                         data-aos-delay="700">
                     <h3>Consejo Profesional de Médicos Veterinarios</h3>
 
                     <p>
@@ -168,7 +174,10 @@
                 </article>
 
                 <!-- PROYECTO 3: AAILS -->
-                <article>
+                <article data-aos="fade-up"
+                         data-aos-duration="2000"
+                         data-aos-delay="900">
+
                     <h3>AAILS - Diseño y desarrollo web</h3>
 
                     <p>
@@ -398,6 +407,14 @@
 
     <!-- Bootstrap 5.3 JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Librería AOS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<!-- Inicialización de AOS -->
+<script>
+    AOS.init();
+</script>
 
 </body>
 </html>
