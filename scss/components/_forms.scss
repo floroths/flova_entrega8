@@ -15,10 +15,10 @@
 }
 
 form {
-    @include m.columna(20px);
+    @include m.columna(v.$espaciado-mediano);
 
     p {
-        @include m.columna(8px);
+        @include m.columna(v.$espaciado-pequeno);
     }
 }
 
@@ -30,12 +30,39 @@ label {
 input,
 textarea {
     width: 100%;
-    padding: 12px;
-    border: 1px solid v.$color-principal;
+    padding: v.$espaciado-base + 2px;
+    border: none;
+    border-radius: v.$radio-componente;
     font-family: inherit;
     font-size: 1rem;
 
     &:focus-visible {
         @include m.foco(v.$color-oscuro, 2px, 2px);
+    }
+}
+
+/* RESPONSIVE DESKTOP GRANDE */
+@media (min-width: v.$desktop-grande) {
+    .formulario-contacto {
+        form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+
+            p {
+                max-width: 100%;
+
+                &:nth-child(3) {
+                    grid-column: 1 / 3;
+                }
+            }
+
+            button {
+                grid-column: 1 / 3;
+                width: auto;
+                padding: 12px 32px;
+                justify-self: start;
+            }
+        }
     }
 }

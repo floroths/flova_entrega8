@@ -12,7 +12,8 @@
 
     .accordion-item {
         background-color: v.$color-blanco;
-        border: 1px solid v.$color-secundario;
+        border: none;
+        border-radius: v.$radio-componente;
         overflow: hidden;
     }
 
@@ -22,6 +23,7 @@
         font-weight: 600;
         font-size: 1rem;
         padding: 20px;
+        border-radius: 0;
         box-shadow: none;
         transition: background-color 0.3s ease,
                     color 0.3s ease;

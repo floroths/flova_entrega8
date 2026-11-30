@@ -51,3 +51,15 @@
         height: 450px;
     }
 }
+
+/* RESPONSIVE DESKTOP GRANDE */
+@media (min-width: v.$desktop-grande) {
+    #carouselProyectos {
+        max-width: 100%;
+
+        .carousel-item img {
+            height: auto;
+            object-fit: contain;
+        }
+    }
+}

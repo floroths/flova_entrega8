@@ -1,15 +1,25 @@
 @use '../utilities/variables' as v;
 @use '../utilities/mixins' as m;
 
+/* ESTILOS COMPARTIDOS */
+%boton-base {
+    border-radius: v.$radio-componente;
+
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease;
+}
+
 /* BOTÓN DEL FORMULARIO */
 form button {
+    @extend %boton-base;
+    @include m.button-variant(v.$color-principal);
+
+    width: 100%;
+    max-width: 70ch;
     padding: 12px;
-    background-color: v.$color-principal;
-    color: v.$color-blanco;
     border: none;
     font-size: 1rem;
-    transition: background-color 0.3s ease,
-                transform 0.3s ease;
 
     &:hover {
         background-color: v.$color-oscuro;
@@ -26,12 +36,10 @@ form button {
 
 /* BOTONES PERSONALIZADOS DE FLOVA */
 .btn-flova {
-    background-color: v.$color-secundario;
-    color: v.$color-oscuro;
+    @extend %boton-base;
+    @include m.button-variant(v.$color-secundario, v.$color-oscuro);
+
     border: 2px solid v.$color-secundario;
-    transition: background-color 0.3s ease,
-                color 0.3s ease,
-                transform 0.3s ease;
 
     &:hover {
         background-color: v.$color-oscuro;

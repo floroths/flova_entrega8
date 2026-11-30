@@ -1,8 +1,28 @@
+@use 'variables' as v;
+
 /* FLEXBOX EN COLUMNA */
-@mixin columna($gap) {
+@mixin columna($gap: v.$espaciado-mediano) {
     display: flex;
     flex-direction: column;
     gap: $gap;
+}
+
+/* FLEXBOX CENTRADO CON PARÁMETROS */
+@mixin flex-center($direccion: row, $gap: 0) {
+    display: flex;
+    flex-direction: $direccion;
+    justify-content: center;
+    align-items: center;
+    gap: $gap;
+}
+
+/* VARIANTES DE BOTONES */
+@mixin button-variant(
+    $bg-color: v.$color-principal,
+    $text-color: v.$color-blanco
+) {
+    background-color: $bg-color;
+    color: $text-color;
 }
 
 /* FOCO VISIBLE PARA ACCESIBILIDAD */
