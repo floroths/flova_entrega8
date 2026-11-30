@@ -1,16 +1,26 @@
 @use '../utilities/variables' as v;
 
+/* VARIABLE PARA TAMAÑO DE ICONOS */
+$icono-base: 120px;
+
+/* ESTILOS COMPARTIDOS DE TARJETAS */
+%tarjeta-base {
+    border-radius: v.$radio-componente;
+}
+
 /* TARJETAS DE PROYECTOS */
 .proyectos-grid article {
-    background-color: rgba(v.$color-blanco, 0.10);
-    border-radius: v.$radio-componente;
+    @extend %tarjeta-base;
+
+    background-color: v.$color-fondo-tarjeta;
     padding: 20px;
 }
 
 /* TARJETAS DE SERVICIOS */
 .servicios-grid article {
+    @extend %tarjeta-base;
+
     background-color: transparent;
-    border-radius: v.$radio-componente;
     align-items: center;
     text-align: center;
     transition: background-color 0.3s ease,
@@ -25,7 +35,7 @@
 /* ICONOS DE SERVICIOS */
 .icono-servicio {
     display: block;
-    width: 120px;
+    width: $icono-base;
     max-width: 100%;
     height: auto;
     margin: 0 auto 12px;
@@ -35,19 +45,23 @@
 @media (prefers-reduced-motion: reduce) {
     .servicios-grid article {
         transition: none;
+
+        &:hover {
+            transform: none;
+        }
     }
 }
 
 /* RESPONSIVE TABLET */
 @media (min-width: v.$tablet) {
     .icono-servicio {
-        width: 140px;
+        width: $icono-base + 20px;
     }
 }
 
 /* RESPONSIVE DESKTOP */
 @media (min-width: v.$desktop) {
     .icono-servicio {
-        width: 160px;
+        width: $icono-base + 40px;
     }
 }

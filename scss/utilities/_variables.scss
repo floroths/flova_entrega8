@@ -20,6 +20,13 @@ $fuente-principal: 'Xmind', sans-serif;
 $radio-componente: 12px;
 $radio-seccion: 20px;
 
+/* ESPACIADOS Y OPERACIONES MATEMÁTICAS */
+$espaciado-base: 10px;
+$espaciado-pequeno: $espaciado-base - 2px;
+$espaciado-mediano: $espaciado-base * 2;
+$espaciado-grande: $espaciado-base * 4;
+
 /* BREAKPOINTS */
 $tablet: 768px;
 $desktop: 1024px;
+$desktop-grande: 1440px;
