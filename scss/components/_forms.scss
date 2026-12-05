@@ -12,32 +12,28 @@
     > p {
         color: v.$color-oscuro;
     }
-}
 
-form {
-    @include m.columna(v.$espaciado-mediano);
+    form {
+        @include m.columna(v.$espaciado-mediano);
 
-    p {
-        @include m.columna(v.$espaciado-pequeno);
+        p {
+            @include m.columna(v.$espaciado-pequeno);
+        }
     }
-}
 
-label {
-    color: v.$color-oscuro;
-    font-weight: 600;
-}
+    label {
+        color: v.$color-oscuro;
+        font-weight: 600;
+    }
 
-input,
-textarea {
-    width: 100%;
-    padding: v.$espaciado-base + 2px;
-    border: none;
-    border-radius: v.$radio-componente;
-    font-family: inherit;
-    font-size: 1rem;
-
-    &:focus-visible {
-        @include m.foco(v.$color-oscuro, 2px, 2px);
+    input,
+    textarea {
+        width: 100%;
+        padding: v.$espaciado-base + 2px;
+        border: none;
+        border-radius: v.$radio-componente;
+        font-family: inherit;
+        font-size: 1rem;
     }
 }
 

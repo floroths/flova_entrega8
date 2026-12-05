@@ -1,12 +1,11 @@
 @use '../utilities/variables' as v;
-@use '../utilities/mixins' as m;
 
-/* NAVBAR BOOTSTRAP */
-.navbar {
+/* MENÚ PRINCIPAL */
+.menu-principal {
     background-color: v.$color-blanco;
     padding: 20px;
 
-    .nav-link {
+    .menu-enlace {
         color: v.$color-principal;
         font-weight: 400;
         text-decoration: none;
@@ -19,24 +18,19 @@
             background-color: v.$color-secundario;
         }
 
-        &:focus-visible {
-            color: v.$color-oscuro;
-            @include m.foco(v.$color-principal, 2px, 3px);
-        }
-
         &:active {
             background-color: v.$color-principal;
             color: v.$color-blanco;
         }
 
-        &.active {
+        &.menu-activo {
             color: v.$color-oscuro;
             font-weight: 400;
         }
     }
 }
 
-.navbar-brand {
+.menu-logo {
     margin: 0;
 
     img {
@@ -45,23 +39,18 @@
     }
 }
 
-.navbar-nav {
+.menu-lista {
     gap: 12px;
 }
 
 /* BOTÓN HAMBURGUESA */
-.navbar-toggler {
+.menu-hamburguesa {
     border: 1px solid v.$color-principal;
     padding: 8px;
     transition: background-color 0.3s ease;
 
     &:hover {
         background-color: v.$color-secundario;
-    }
-
-    &:focus-visible {
-        @include m.foco(v.$color-oscuro, 2px, 3px);
-        box-shadow: none;
     }
 
     &:active {
@@ -71,11 +60,11 @@
 
 /* RESPONSIVE DESKTOP */
 @media (min-width: v.$desktop) {
-    .navbar-nav {
+    .menu-lista {
         gap: 20px;
     }
 
-    .navbar .nav-link {
+    .menu-principal .menu-enlace {
         padding: 16px;
     }
 }

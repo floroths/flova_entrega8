@@ -11,7 +11,6 @@
 /* FLEXBOX EN COLUMNA */
 /* FLEXBOX CENTRADO CON PARÁMETROS */
 /* VARIANTES DE BOTONES */
-/* FOCO VISIBLE PARA ACCESIBILIDAD */
 /* FUNCIÓN PARA CALCULAR ANCHOS DE COLUMNAS */
 /* BASE */
 /* TÍTULOS */
@@ -41,15 +40,6 @@ p {
   max-width: 70ch;
 }
 
-/* VARIABLES CSS GLOBALES */
-:root {
-  --color-principal: #03a19a;
-  --color-secundario: #a7e4cf;
-  --color-oscuro: #006b66;
-  --color-blanco: #ffffff;
-  --color-crema: #f4eee9;
-}
-
 /* RESET UNIVERSAL */
 * {
   margin: 0;
@@ -73,10 +63,6 @@ a {
 }
 a:hover {
   color: #a7e4cf;
-}
-a:focus-visible {
-  outline: 2px solid #a7e4cf;
-  outline-offset: 3px;
 }
 a:active {
   color: #ffffff;
@@ -104,72 +90,62 @@ header {
   background-color: #ffffff;
 }
 
-/* NAVBAR BOOTSTRAP */
-.navbar {
+/* MENÚ PRINCIPAL */
+.menu-principal {
   background-color: #ffffff;
   padding: 20px;
 }
-.navbar .nav-link {
+.menu-principal .menu-enlace {
   color: #03a19a;
   font-weight: 400;
   text-decoration: none;
   padding: 8px 12px;
   transition: color 0.3s ease, background-color 0.3s ease;
 }
-.navbar .nav-link:hover {
+.menu-principal .menu-enlace:hover {
   color: #006b66;
   background-color: #a7e4cf;
 }
-.navbar .nav-link:focus-visible {
-  color: #006b66;
-  outline: 2px solid #03a19a;
-  outline-offset: 3px;
-}
-.navbar .nav-link:active {
+.menu-principal .menu-enlace:active {
   background-color: #03a19a;
   color: #ffffff;
 }
-.navbar .nav-link.active {
+.menu-principal .menu-enlace.menu-activo {
   color: #006b66;
   font-weight: 400;
 }
 
-.navbar-brand {
+.menu-logo {
   margin: 0;
 }
-.navbar-brand img {
+.menu-logo img {
   max-width: 100%;
   height: auto;
 }
 
-.navbar-nav {
+.menu-lista {
   gap: 12px;
 }
 
 /* BOTÓN HAMBURGUESA */
-.navbar-toggler {
+.menu-hamburguesa {
   border: 1px solid #03a19a;
   padding: 8px;
   transition: background-color 0.3s ease;
 }
-.navbar-toggler:hover {
+.menu-hamburguesa:hover {
   background-color: #a7e4cf;
 }
-.navbar-toggler:focus-visible {
-  outline: 2px solid #006b66;
-  outline-offset: 3px;
-  box-shadow: none;
-}
-.navbar-toggler:active {
+.menu-hamburguesa:active {
   background-color: #a7e4cf;
 }
 
 /* RESPONSIVE DESKTOP */
 @media (min-width: 1024px) {
-  .navbar-nav {
+  .menu-lista {
     gap: 20px;
   }
-  .navbar .nav-link {
+  .menu-principal .menu-enlace {
     padding: 16px;
   }
 }
@@ -194,16 +170,10 @@ section {
   background-color: rgba(241, 243, 245, 0.1019607843);
   margin: 16px;
   padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
 }
 
 /* ARTÍCULOS */
 article {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
   padding: 20px;
 }
 
@@ -400,29 +370,25 @@ article {
 }
 /* COMPONENTS */
 /* ESTILOS COMPARTIDOS */
-.btn-flova, form button {
+.btn-flova, .formulario-contacto button {
   border-radius: 12px;
   transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
 }
 
 /* BOTÓN DEL FORMULARIO */
-form button {
+.formulario-contacto button {
   background-color: #03a19a;
   color: #ffffff;
-  width: 100%;
-  max-width: 70ch;
-  padding: 12px;
+  width: auto;
+  align-self: flex-start;
+  padding: 12px 32px;
   border: none;
   font-size: 1rem;
 }
-form button:hover {
+.formulario-contacto button:hover {
   background-color: #006b66;
 }
-form button:focus-visible {
-  outline: 2px solid #006b66;
-  outline-offset: 3px;
-}
-form button:active {
+.formulario-contacto button:active {
   transform: scale(0.98);
 }
 
@@ -436,10 +402,6 @@ form button:active {
   background-color: #006b66;
   color: #ffffff;
   border-color: #006b66;
-}
-.btn-flova:focus-visible {
-  outline: 3px solid #03a19a;
-  outline-offset: 3px;
 }
 .btn-flova:active {
   transform: scale(0.97);
@@ -482,15 +444,6 @@ form button:active {
   margin: 0 auto 12px;
 }
 
-/* ACCESIBILIDAD */
-@media (prefers-reduced-motion: reduce) {
-  .servicios-grid article {
-    transition: none;
-  }
-  .servicios-grid article:hover {
-    transform: none;
-  }
-}
 /* RESPONSIVE TABLET */
 @media (min-width: 768px) {
   .icono-servicio {
@@ -503,59 +456,47 @@ form button:active {
     width: 160px;
   }
 }
-/* CAROUSEL BOOTSTRAP */
-#carouselProyectos {
+/* CARRUSEL DE PROYECTOS */
+.carrusel-proyectos {
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
   overflow: hidden;
   border-radius: 12px;
 }
-#carouselProyectos .carousel-item img {
+.carrusel-proyectos .carrusel-imagen img {
   width: 100%;
   height: 250px;
   object-fit: cover;
 }
-#carouselProyectos .carousel-control-prev,
-#carouselProyectos .carousel-control-next {
+.carrusel-proyectos .carrusel-control {
   transition: background-color 0.3s ease, opacity 0.3s ease;
 }
-#carouselProyectos .carousel-control-prev:hover,
-#carouselProyectos .carousel-control-next:hover {
+.carrusel-proyectos .carrusel-control:hover {
   background-color: rgba(0, 107, 102, 0.35);
 }
-#carouselProyectos .carousel-control-prev:focus-visible,
-#carouselProyectos .carousel-control-next:focus-visible {
-  outline: 3px solid #a7e4cf;
-  outline-offset: 2px;
-}
-#carouselProyectos .carousel-control-prev:active,
-#carouselProyectos .carousel-control-next:active {
+.carrusel-proyectos .carrusel-control:active {
   background-color: rgba(0, 107, 102, 0.6);
-}
-#carouselProyectos .carousel-indicators button:focus-visible {
-  outline: 3px solid #a7e4cf;
-  outline-offset: 2px;
 }
 
 /* RESPONSIVE TABLET */
 @media (min-width: 768px) {
-  #carouselProyectos .carousel-item img {
+  .carrusel-proyectos .carrusel-imagen img {
     height: 350px;
   }
 }
 /* RESPONSIVE DESKTOP */
 @media (min-width: 1024px) {
-  #carouselProyectos .carousel-item img {
+  .carrusel-proyectos .carrusel-imagen img {
     height: 450px;
   }
 }
 /* RESPONSIVE DESKTOP GRANDE */
 @media (min-width: 1440px) {
-  #carouselProyectos {
+  .carrusel-proyectos {
     max-width: 100%;
   }
-  #carouselProyectos .carousel-item img {
+  .carrusel-proyectos .carrusel-imagen img {
     height: auto;
     object-fit: contain;
   }
@@ -570,36 +511,28 @@ form button:active {
 .formulario-contacto > p {
   color: #006b66;
 }
-
-form {
+.formulario-contacto form {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
-form p {
+.formulario-contacto form p {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-
-label {
+.formulario-contacto label {
   color: #006b66;
   font-weight: 600;
 }
-
-input,
-textarea {
+.formulario-contacto input,
+.formulario-contacto textarea {
   width: 100%;
   padding: 12px;
   border: none;
   border-radius: 12px;
   font-family: inherit;
   font-size: 1rem;
-}
-input:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid #006b66;
-  outline-offset: 2px;
 }
 
 /* RESPONSIVE DESKTOP GRANDE */
@@ -622,31 +555,31 @@ textarea:focus-visible {
     justify-self: start;
   }
 }
-/* MODALES BOOTSTRAP */
-.modal-content {
+/* MODALES FLOVA */
+.modal-flova-contenido {
   background-color: #f4eee9;
   border-radius: 12px;
 }
 
-.modal-title {
+.modal-flova-titulo {
   color: #03a19a;
 }
 
-.modal-body p,
-.modal-body a {
+.modal-flova-cuerpo p,
+.modal-flova-cuerpo a {
   color: #006b66;
 }
 
-.modal-header {
+.modal-flova-encabezado {
   border-bottom: 1px solid #a7e4cf;
 }
 
-.modal-footer {
+.modal-flova-pie {
   border-top: 1px solid #a7e4cf;
 }
 
-/* ACCORDION BOOTSTRAP */
-#accordionFlova {
+/* ACORDEÓN FLOVA */
+.acordeon-flova {
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
@@ -654,57 +587,38 @@ textarea:focus-visible {
   grid-template-columns: 1fr;
   gap: 20px;
 }
-#accordionFlova .accordion-item {
+.acordeon-flova .acordeon-item {
   background-color: #ffffff;
   border: none;
   border-radius: 12px;
   overflow: hidden;
 }
-#accordionFlova .accordion-button {
+.acordeon-flova .acordeon-boton {
   background-color: #ffffff;
   color: #006b66;
   font-weight: 600;
   font-size: 1rem;
   padding: 20px;
   border-radius: 0;
-  box-shadow: none;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
-#accordionFlova .accordion-button:hover {
+.acordeon-flova .acordeon-boton:hover {
   background-color: #a7e4cf;
 }
-#accordionFlova .accordion-button:focus-visible {
-  outline: 3px solid #03a19a;
-  outline-offset: -3px;
-}
-#accordionFlova .accordion-button:active {
+.acordeon-flova .acordeon-boton:active {
   background-color: #03a19a;
   color: #ffffff;
 }
-#accordionFlova .accordion-button:not(.collapsed) {
-  background-color: #a7e4cf;
-  color: #006b66;
-}
-#accordionFlova .accordion-button::after {
-  transition: transform 0.3s ease;
-}
-#accordionFlova .accordion-body {
+.acordeon-flova .acordeon-contenido {
   background-color: #ffffff;
   color: #006b66;
   padding: 20px;
   line-height: 1.6;
 }
 
-/* ACCESIBILIDAD */
-@media (prefers-reduced-motion: reduce) {
-  #accordionFlova .accordion-button,
-  #accordionFlova .accordion-button::after {
-    transition: none;
-  }
-}
 /* RESPONSIVE DESKTOP */
 @media (min-width: 1024px) {
-  #accordionFlova {
+  .acordeon-flova {
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: repeat(3, auto);
     grid-auto-flow: column;

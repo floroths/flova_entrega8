@@ -1,5 +1,4 @@
 @use '../utilities/variables' as v;
-@use '../utilities/mixins' as m;
 
 /* SECCIONES */
 section {
@@ -7,12 +6,10 @@ section {
     background-color: v.$color-fondo-seccion;
     margin: 16px;
     padding: 20px;
-    @include m.columna(20px);
 }
 
 /* ARTÍCULOS */
 article {
-    @include m.columna(12px);
     padding: 20px;
 }
 

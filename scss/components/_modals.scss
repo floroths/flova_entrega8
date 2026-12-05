@@ -1,26 +1,26 @@
 @use '../utilities/variables' as v;
 
-/* MODALES BOOTSTRAP */
-.modal-content {
+/* MODALES FLOVA */
+.modal-flova-contenido {
     background-color: v.$color-crema;
     border-radius: v.$radio-componente;
 }
 
-.modal-title {
+.modal-flova-titulo {
     color: v.$color-principal;
 }
 
-.modal-body {
+.modal-flova-cuerpo {
     p,
     a {
         color: v.$color-oscuro;
     }
 }
 
-.modal-header {
+.modal-flova-encabezado {
     border-bottom: 1px solid v.$color-secundario;
 }
 
-.modal-footer {
+.modal-flova-pie {
     border-top: 1px solid v.$color-secundario;
 }

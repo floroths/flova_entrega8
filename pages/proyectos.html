@@ -20,14 +20,14 @@
 
     <!-- HEADER Y NAVBAR BOOTSTRAP -->
     <header>
-        <nav class="navbar navbar-expand-lg"
+        <nav class="navbar navbar-expand-lg menu-principal"
              aria-label="Navegación principal">
 
             <div class="container-fluid">
 
                 <!-- Logo -->
                 <a href="../index.html"
-                   class="navbar-brand logo"
+                   class="navbar-brand logo menu-logo"
                    aria-label="FLOVA Studio - Inicio">
 
                     <img src="../images/logo.png"
@@ -36,7 +36,7 @@
                 </a>
 
                 <!-- Botón hamburguesa -->
-                <button class="navbar-toggler"
+                <button class="navbar-toggler menu-hamburguesa"
                         type="button"
                         data-bs-toggle="collapse"
                         data-bs-target="#navbarFlova"
@@ -51,39 +51,39 @@
                 <div class="collapse navbar-collapse"
                      id="navbarFlova">
 
-                    <ul class="navbar-nav ms-auto">
+                    <ul class="navbar-nav ms-auto menu-lista">
 
                         <li class="nav-item">
-                            <a class="nav-link"
+                            <a class="nav-link menu-enlace"
                                href="../index.html">
                                 Inicio
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link"
+                            <a class="nav-link menu-enlace"
                                href="servicios.html">
                                 Servicios
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link active"
-                               aria-current="page"
-                               href="proyectos.html">
+                            <a class="nav-link active menu-enlace menu-activo"
+                                aria-current="page"   
+                                href="proyectos.html">
                                 Proyectos
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link"
+                            <a class="nav-link menu-enlace"
                                href="nosotras.html">
                                 Nosotras
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link"
+                            <a class="nav-link menu-enlace"
                                href="contacto.html">
                                 Contacto
                             </a>
@@ -217,16 +217,16 @@
 
     <!-- MODAL 1: LSAPP -->
     <div class="modal fade"
-         id="modalLSApp"
-         tabindex="-1"
-         aria-labelledby="tituloLSApp"
-         aria-hidden="true">
+        id="modalLSApp"
+        tabindex="-1"
+        aria-labelledby="tituloLSApp"
+        aria-hidden="true">
 
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
+            <div class="modal-content modal-flova-contenido">
 
-                <div class="modal-header">
-                    <h2 class="modal-title fs-5"
+                <div class="modal-header modal-flova-encabezado">
+                    <h2 class="modal-title modal-flova-titulo fs-5"
                         id="tituloLSApp">
                         LSApp - Redes sociales
                     </h2>
@@ -238,7 +238,7 @@
                     </button>
                 </div>
 
-                <div class="modal-body">
+                <div class="modal-body modal-flova-cuerpo">
                     <p>
                         Trabajamos en el diseño de contenidos
                         visuales para las redes sociales de LSApp.
@@ -252,7 +252,7 @@
                     </p>
                 </div>
 
-                <div class="modal-footer">
+                <div class="modal-footer modal-flova-pie">
                     <button type="button"
                             class="btn btn-flova"
                             data-bs-dismiss="modal">
@@ -266,16 +266,16 @@
 
     <!-- MODAL 2: VETERINARIOS -->
     <div class="modal fade"
-         id="modalVeterinarios"
-         tabindex="-1"
-         aria-labelledby="tituloVeterinarios"
-         aria-hidden="true">
+        id="modalVeterinarios"
+        tabindex="-1"
+        aria-labelledby="tituloVeterinarios"
+        aria-hidden="true">
 
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
+            <div class="modal-content modal-flova-contenido">
 
-                <div class="modal-header">
-                    <h2 class="modal-title fs-5"
+                <div class="modal-header modal-flova-encabezado">
+                    <h2 class="modal-title modal-flova-titulo fs-5"
                         id="tituloVeterinarios">
                         Consejo Profesional de Médicos Veterinarios
                     </h2>
@@ -287,7 +287,7 @@
                     </button>
                 </div>
 
-                <div class="modal-body">
+                <div class="modal-body modal-flova-cuerpo">
                     <p>
                         Desarrollamos piezas de diseño gráfico
                         para la comunicación institucional
@@ -302,7 +302,7 @@
                     </p>
                 </div>
 
-                <div class="modal-footer">
+                <div class="modal-footer modal-flova-pie">
                     <button type="button"
                             class="btn btn-flova"
                             data-bs-dismiss="modal">
@@ -316,16 +316,16 @@
 
     <!-- MODAL 3: AAILS -->
     <div class="modal fade"
-         id="modalAAILS"
-         tabindex="-1"
-         aria-labelledby="tituloAAILS"
-         aria-hidden="true">
+        id="modalAAILS"
+        tabindex="-1"
+        aria-labelledby="tituloAAILS"
+        aria-hidden="true">
 
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
+            <div class="modal-content modal-flova-contenido">
 
-                <div class="modal-header">
-                    <h2 class="modal-title fs-5"
+                <div class="modal-header modal-flova-encabezado">
+                    <h2 class="modal-title modal-flova-titulo fs-5"
                         id="tituloAAILS">
                         AAILS - Diseño y desarrollo web
                     </h2>
@@ -337,7 +337,7 @@
                     </button>
                 </div>
 
-                <div class="modal-body">
+                <div class="modal-body modal-flova-cuerpo">
                     <p>
                         Desarrollamos el sitio web institucional
                         de AAILS, Asociación Argentina de
@@ -366,14 +366,14 @@
 
                     <p>
                         <a href="https://aails.org.ar/"
-                           target="_blank"
-                           rel="noopener noreferrer">
+                        target="_blank"
+                        rel="noopener noreferrer">
                             Visitar el sitio web de AAILS
                         </a>
                     </p>
                 </div>
 
-                <div class="modal-footer">
+                <div class="modal-footer modal-flova-pie">
                     <button type="button"
                             class="btn btn-flova"
                             data-bs-dismiss="modal">

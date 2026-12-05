@@ -1,8 +1,7 @@
 @use '../utilities/variables' as v;
-@use '../utilities/mixins' as m;
 
-/* ACCORDION BOOTSTRAP */
-#accordionFlova {
+/* ACORDEÓN FLOVA */
+.acordeon-flova {
     width: 100%;
     max-width: 100%;
     margin: 0 auto;
@@ -10,21 +9,20 @@
     grid-template-columns: 1fr;
     gap: 20px;
 
-    .accordion-item {
+    .acordeon-item {
         background-color: v.$color-blanco;
         border: none;
         border-radius: v.$radio-componente;
         overflow: hidden;
     }
 
-    .accordion-button {
+    .acordeon-boton {
         background-color: v.$color-blanco;
         color: v.$color-oscuro;
         font-weight: 600;
         font-size: 1rem;
         padding: 20px;
         border-radius: 0;
-        box-shadow: none;
         transition: background-color 0.3s ease,
                     color 0.3s ease;
 
@@ -32,26 +30,13 @@
             background-color: v.$color-secundario;
         }
 
-        &:focus-visible {
-            @include m.foco(v.$color-principal, 3px, -3px);
-        }
-
         &:active {
             background-color: v.$color-principal;
             color: v.$color-blanco;
         }
-
-        &:not(.collapsed) {
-            background-color: v.$color-secundario;
-            color: v.$color-oscuro;
-        }
-
-        &::after {
-            transition: transform 0.3s ease;
-        }
     }
 
-    .accordion-body {
+    .acordeon-contenido {
         background-color: v.$color-blanco;
         color: v.$color-oscuro;
         padding: 20px;
@@ -59,19 +44,9 @@
     }
 }
 
-/* ACCESIBILIDAD */
-@media (prefers-reduced-motion: reduce) {
-    #accordionFlova {
-        .accordion-button,
-        .accordion-button::after {
-            transition: none;
-        }
-    }
-}
-
 /* RESPONSIVE DESKTOP */
 @media (min-width: v.$desktop) {
-    #accordionFlova {
+    .acordeon-flova {
         grid-template-columns: repeat(2, 1fr);
         grid-template-rows: repeat(3, auto);
         grid-auto-flow: column;
